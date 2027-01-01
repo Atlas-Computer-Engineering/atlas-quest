@@ -29,7 +29,7 @@ jobs:
           test -n "$CLASPRC_JSON" || (echo 'Missing CLASPRC_JSON secret' && exit 1)
           test -n "$APPS_SCRIPT_ID" || (echo 'Missing APPS_SCRIPT_ID secret' && exit 1)
           printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
-          printf '{"scriptId":"%s","rootDir":"."}\\n' "$APPS_SCRIPT_ID" > apps-script/.clasp.json
+          printf '{"scriptId":"%s","rootDir":"."}\n' "$APPS_SCRIPT_ID" > apps-script/.clasp.json
 
       - name: Push source to Apps Script
         working-directory: apps-script
