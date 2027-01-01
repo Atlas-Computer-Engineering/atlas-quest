@@ -1,4 +1,4 @@
-name: Sync Apps Script source
+name: Verify Apps Script source (read-only)
 
 on:
   workflow_dispatch:
@@ -7,7 +7,7 @@ permissions:
   contents: read
 
 jobs:
-  push:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,8 +29,25 @@ jobs:
           test -n "$CLASPRC_JSON" || (echo 'Missing CLASPRC_JSON secret' && exit 1)
           test -n "$APPS_SCRIPT_ID" || (echo 'Missing APPS_SCRIPT_ID secret' && exit 1)
           printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
-          printf '{"scriptId":"%s","rootDir":"."}\n' "$APPS_SCRIPT_ID" > apps-script/.clasp.json
+          mkdir -p "$RUNNER_TEMP/atlas-quest-live"
+          printf '{"scriptId":"%s","rootDir":"."}\\n' "$APPS_SCRIPT_ID" > "$RUNNER_TEMP/atlas-quest-live/.clasp.json"
 
-      - name: Push source to Apps Script
-        working-directory: apps-script
-        run: clasp push --force
+      - name: Pull live project into temporary folder (read-only)
+        working-directory: ${{ runner.temp }}/atlas-quest-live
+        run: clasp pull
+
+      - name: Compare GitHub source with live Apps Script
+        run: |
+          set +e
+          diff -ru --exclude='.clasp.json' --exclude='.claspignore' apps-script "$RUNNER_TEMP/atlas-quest-live" > "$RUNNER_TEMP/atlas-quest-diff.txt"
+          result=$?
+          set -e
+          if [ "$result" -eq 0 ]; then
+            echo "MATCH: GitHub source and live Apps Script files are identical."
+          elif [ "$result" -eq 1 ]; then
+            echo "DIFFERENCES FOUND: no files were changed in Google Apps Script."
+            cat "$RUNNER_TEMP/atlas-quest-diff.txt"
+          else
+            echo "Comparison failed."
+            exit "$result"
+          fi
