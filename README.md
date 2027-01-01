@@ -15,6 +15,19 @@
   <img alt="GitHub" src="https://img.shields.io/badge/Powered%20by-GitHub-24292F?style=for-the-badge&logo=github" />
 </p>
 
+## Students: Start Here | دانشجویان: از اینجا شروع کنید
+
+**New to Atlas Quest? Begin with the student guide.**
+Read the bilingual instructions, complete Mission 01, and then explore further contribution opportunities.
+
+**تازه به Atlas Quest پیوسته‌اید؟ از راهنمای دانشجویان شروع کنید.**
+دستورالعمل دوزبانه را بخوانید، مأموریت اول را انجام دهید و سپس فرصت‌های دیگر مشارکت را بررسی کنید.
+
+- [Open Student Start Guide | مشاهده راهنمای شروع دانشجویان](STUDENT-START-HERE.md)
+- [Open Mission 01 — Assessment | ورود به مأموریت اول — آزمون](https://github.com/Atlas-Computer-Engineering/atlas-quest/issues/5)
+
+---
+
 ## Project Leadership
 
 **Founder & Project Lead:** Ali Farshbaf Khalili
