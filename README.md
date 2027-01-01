@@ -1,56 +1,159 @@
-# Atlas Quest — Computer Engineering Challenge
+# Atlas Quest
 
-سامانه آزمون آنلاین بازی‌محور با GitHub Login، GitHub Pages و Supabase.
+<p align="center">
+  <img src="assets/atlas-quest-identity.svg" alt="Atlas Quest project identity — Founder, Atlas FBG and collaboration" width="100%" />
+</p>
 
-## چه چیزی آماده است؟
-- صفحه فارسی و رابط واکنش‌گرا
-- ورود با GitHub OAuth
-- ۳۴ سؤال در ۹ حوزه
-- تصادفی‌سازی ترتیب سؤال‌ها و گزینه‌ها در سرور
-- محدودیت ۲۰ دقیقه‌ای با زمان شروع ثبت‌شده در سرور
-- ثبت همه تلاش‌ها و نمایش بهترین نمره/تعداد تلاش در جدول عمومی
-- تصحیح پاسخ‌ها در Edge Function؛ کلید پاسخ به مرورگر فرستاده نمی‌شود
-- توضیح مفهومی سؤال‌های غلط بدون افشای گزینه صحیح
+<p align="center">
+  <strong>LEARN · PLAY · COMPETE</strong><br/>
+  <em>An initiative by Farabod Gostaran Atlas (Atlas FBG)</em>
+</p>
 
-## راه‌اندازی یک‌باره (نیازمند مالکیت حساب GitHub و Supabase)
-این بسته را نمی‌توان صرفاً با کپی فایل‌ها در GitHub Pages به‌صورت امن فعال کرد؛ باید OAuth و پایگاه داده یک‌بار پیکربندی شوند.
+<p align="center">
+  <img alt="Open collaboration" src="https://img.shields.io/badge/Open-Collaboration-176B4D?style=for-the-badge" />
+  <img alt="Multilingual" src="https://img.shields.io/badge/Community-Multilingual-C49A42?style=for-the-badge" />
+  <img alt="GitHub" src="https://img.shields.io/badge/Powered%20by-GitHub-24292F?style=for-the-badge&logo=github" />
+</p>
 
-### 1) ساخت Supabase
-1. در https://supabase.com یک پروژه بسازید.
-2. از Project Settings → API کپی کنید: Project URL و anon/public key.
-3. در `config.js` مقدارهای `SUPABASE_URL` و `SUPABASE_ANON_KEY` را وارد کنید. فقط anon key مجاز است؛ service_role را هرگز در فایل‌های سایت قرار ندهید.
-4. در SQL Editor محتوای `supabase/schema.sql` را اجرا کنید.
+## Project Leadership
 
-### 2) فعال‌کردن GitHub Login
-1. در GitHub Settings → Developer settings → OAuth Apps → New OAuth App یک OAuth App بسازید.
-2. Homepage URL را برابر دامنه GitHub Pages خود بگذارید، مثلاً `https://USERNAME.github.io/REPOSITORY/`.
-3. Authorization callback URL را از Supabase → Authentication → Providers → GitHub بردارید (معمولاً `https://PROJECT_REF.supabase.co/auth/v1/callback`) و در OAuth App ثبت کنید.
-4. Client ID و Client Secret برنامه GitHub را در Supabase → Authentication → Providers → GitHub وارد و Provider را فعال کنید.
-5. در Supabase → Authentication → URL Configuration، Site URL و Redirect URLs را روی آدرس دقیق GitHub Pages تنظیم کنید.
+**Founder & Project Lead:** Ali Farshbaf Khalili
 
-### 3) انتشار Edge Function
-با Supabase CLI:
-```bash
-supabase login
-supabase link --project-ref YOUR_PROJECT_REF
-supabase functions deploy quiz
-```
-یا از محیط توسعه‌ای که Supabase CLI دارد، پوشه `supabase/functions/quiz` را deploy کنید.
-تابع از `SUPABASE_URL` و `SUPABASE_SERVICE_ROLE_KEY` داخلی Supabase استفاده می‌کند؛ این کلید را در frontend قرار ندهید.
+Responsible for the project's vision, strategic direction, coordination, and development roadmap.
 
-### 4) انتشار در GitHub Pages
-1. فایل‌های `index.html`, `style.css`, `app.js`, `config.js` و پوشه `supabase` را در ریشه مخزن قرار دهید.
-2. در Settings → Pages، Deploy from a branch را انتخاب کنید؛ branch اصلی و `/ (root)`.
-3. آدرس سایت را باز کنید و ورود GitHub را آزمایش کنید.
+**Initiating Organization:** Farabod Gostaran Atlas (Atlas FBG)
 
-## نکات امنیتی و محدودیت‌ها
-- حساب GitHub شناسه ورود است، اما عضویت در کلاس را اثبات نمی‌کند. برای محدودکردن آزمون به کلاس، بعداً کد دعوت/فهرست مجاز باید سمت سرور افزوده شود.
-- جدول عمومی فقط نام نمایشی، GitHub username، بهترین نمره، تعداد تلاش و آخرین زمان شروع را نشان می‌دهد.
-- برای نسخه عملیاتی مهم، محدودسازی نرخ درخواست و آزمون بار/امنیت توصیه می‌شود. این پیاده‌سازی نمونه قابل‌راه‌اندازی است، نه ممیزی امنیتی مستقل.
-- زمان انقضای attempt در دیتابیس ذخیره می‌شود و ارسال پس از مهلت با یک بازه کوتاه ۶۰ ثانیه‌ای برای تأخیر شبکه رد می‌شود.
-- نام و username از metadata حساب GitHub خوانده می‌شوند. کاربر ممکن است نام نمایشی GitHub خود را تغییر دهد.
-- ایمیل دانشجو در جدول عمومی نمایش داده نمی‌شود و در این بسته ایمیل اجباری نیست.
+Atlas FBG initiated and supports Atlas Quest as a collaborative technology and learning initiative.
 
-## مالکیت
-طراحی و توسعه مخصوص دانشجویان مهندسی کامپیوتر توسط استاد علی فرشباف خلیلی  
-اثری از شرکت و شتاب‌دهنده فرا بُعد گستران اطلس
+## Collaboration & Contributions
+
+Atlas Quest welcomes students, developers, researchers, and technology enthusiasts.
+
+Participants can contribute through:
+
+- Software development and code contributions
+- Testing, debugging, and issue reporting
+- Research and technical documentation
+- Feature proposals and product improvements
+- Educational and interdisciplinary collaboration
+
+Contributions can be tracked through GitHub activity, commits, pull requests, and accepted project contributions.
+
+## Important Notice — Participation & Legal Status
+
+Participation in Atlas Quest through GitHub does not automatically constitute employment, a contractual relationship, or formal legal membership in Farabod Gostaran Atlas or any other organization.
+
+However, each contributor's role, contributions, technical activities, and achievements may be transparently documented and recognized within the project.
+
+Any formal employment, organizational membership, or contractual relationship requires a separate agreement and the applicable legal process.
+
+---
+
+## فارسی | معرفی پروژه
+
+**بنیان‌گذار و راهبر پروژه:** علی فرشباف خلیلی
+
+مسئول چشم‌انداز، جهت‌گیری راهبردی، هماهنگی و نقشه راه توسعه Atlas Quest.
+
+**مجموعه آغازگر و پشتیبان:** شتاب‌دهنده فرا بُعد گستران اطلس (Atlas FBG)
+
+Atlas FBG آغازگر و پشتیبان این ابتکار فناورانه و مشارکتی است.
+
+### همکاری و مشارکت
+
+از دانشجویان، توسعه‌دهندگان، پژوهشگران و علاقه‌مندان فناوری برای مشارکت دعوت می‌شود. زمینه‌های مشارکت شامل توسعه نرم‌افزار، برنامه‌نویسی، آزمون و رفع اشکال، مستندسازی، پژوهش و پیشنهاد قابلیت‌های جدید است.
+
+فعالیت‌ها و مشارکت‌های افراد از طریق سوابق GitHub، کامیت‌ها، درخواست‌های ادغام و مشارکت‌های پذیرفته‌شده قابل پیگیری و مستندسازی خواهند بود.
+
+### نکته مهم درباره وضعیت مشارکت
+
+مشارکت در Atlas Quest از طریق GitHub به‌خودی‌خود به معنای استخدام، ایجاد رابطه قراردادی یا عضویت رسمی و حقوقی در شتاب‌دهنده فرا بُعد گستران اطلس یا هر سازمان دیگری نیست.
+
+با این حال، نقش، مشارکت‌ها، فعالیت‌های فنی و دستاوردهای هر مشارکت‌کننده می‌توانند به‌صورت شفاف در چارچوب پروژه ثبت و مستندسازی شوند.
+
+هرگونه استخدام، عضویت سازمانی یا رابطه قراردادی رسمی، نیازمند توافق جداگانه و طی فرایند قانونی مربوط است.
+
+---
+
+## 中文 | 项目介绍
+
+**创始人兼项目负责人：** Ali Farshbaf Khalili
+
+负责 Atlas Quest 的项目愿景、战略方向、协调工作及开发路线规划。
+
+**发起及支持机构：** Farabod Gostaran Atlas (Atlas FBG)
+
+Atlas FBG 是 Atlas Quest 这一技术与协作项目的发起和支持机构。
+
+### 合作与贡献
+
+欢迎学生、开发者、研究人员及技术爱好者参与项目。参与方式包括软件开发、代码贡献、测试与问题反馈、技术文档、研究以及功能改进建议。参与者的角色、贡献和技术成果可以通过 GitHub 活动记录进行追踪和记录。
+
+### 重要声明：参与与法律身份
+
+通过 GitHub 参与 Atlas Quest 并不自动构成雇佣关系、合同关系，也不代表正式的法律或组织成员身份。
+
+参与者的角色、贡献、技术活动及成果可以在项目中透明地记录和说明。任何正式雇佣、组织成员资格或合同关系，均需另行达成协议并遵循适用的法律程序。
+
+---
+
+## Русский | О проекте
+
+**Основатель и руководитель проекта:** Ali Farshbaf Khalili
+
+Отвечает за видение проекта, стратегическое направление, координацию и дорожную карту разработки Atlas Quest.
+
+**Организация-инициатор и партнер:** Farabod Gostaran Atlas (Atlas FBG)
+
+Atlas FBG является инициатором и поддерживающей организацией проекта Atlas Quest.
+
+### Сотрудничество и вклад
+
+К участию приглашаются студенты, разработчики, исследователи и специалисты, интересующиеся технологиями. Возможные направления участия: разработка программного обеспечения, программирование, тестирование, поиск ошибок, техническая документация, исследования и предложения по улучшению проекта.
+
+Роли, вклад и технические достижения участников могут прозрачно фиксироваться с помощью истории активности GitHub.
+
+### Важное уведомление: участие и юридический статус
+
+Участие в Atlas Quest через GitHub само по себе не означает трудоустройство, заключение договора или официальное юридическое членство в Farabod Gostaran Atlas либо другой организации.
+
+Роли, вклад, техническая деятельность и достижения каждого участника могут прозрачно документироваться в рамках проекта. Любые официальные трудовые, организационные или договорные отношения требуют отдельного соглашения и соблюдения применимых юридических процедур.
+
+---
+
+## العربية | عن المشروع
+
+**المؤسس وقائد المشروع:** Ali Farshbaf Khalili
+
+يتولى مسؤولية رؤية المشروع وتوجهه الاستراتيجي والتنسيق وخارطة طريق تطوير Atlas Quest.
+
+**الجهة المؤسسة والداعمة:** Farabod Gostaran Atlas (Atlas FBG)
+
+تُعد Atlas FBG الجهة المبادرة والداعمة لمشروع Atlas Quest التقني والتعاوني.
+
+### التعاون والمساهمات
+
+يرحب المشروع بمشاركة الطلاب والمطورين والباحثين والمهتمين بالتكنولوجيا. تشمل مجالات المشاركة تطوير البرمجيات، والمساهمة البرمجية، والاختبار، والإبلاغ عن المشكلات، والتوثيق التقني، والبحث، واقتراح التحسينات.
+
+يمكن توثيق أدوار المشاركين ومساهماتهم وأنشطتهم التقنية وإنجازاتهم بشفافية من خلال سجل GitHub.
+
+### تنويه مهم: المشاركة والوضع القانوني
+
+إن المشاركة في Atlas Quest عبر GitHub لا تعني تلقائياً التوظيف أو إنشاء علاقة تعاقدية أو اكتساب عضوية رسمية أو قانونية في Farabod Gostaran Atlas أو أي مؤسسة أخرى.
+
+يمكن توثيق دور كل مشارك ومساهماته وأنشطته التقنية وإنجازاته بشفافية ضمن المشروع. وتتطلب أي علاقة عمل أو عضوية مؤسسية أو علاقة تعاقدية رسمية اتفاقاً منفصلاً واستكمال الإجراءات القانونية المعمول بها.
+
+---
+
+## Project Technology & Setup
+
+The original repository documentation describes a GitHub Pages and Supabase implementation. Before using those deployment instructions, verify that they match the currently deployed Atlas Quest application and its backend configuration.
+
+For the active deployment and operational instructions, consult the project maintainers.
+
+---
+
+<p align="center">
+  <strong>Atlas Quest — Learn · Play · Compete</strong><br/>
+  Initiated by Atlas FBG · Led by Ali Farshbaf Khalili
+</p>
