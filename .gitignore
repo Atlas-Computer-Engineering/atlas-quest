@@ -1,0 +1,9 @@
+# Local clasp credentials and project binding
+.clasprc.json
+apps-script/.clasp.json
+
+# Local/editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+node_modules/
