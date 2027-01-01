@@ -1,0 +1,36 @@
+name: Sync Apps Script source
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install clasp
+        run: npm install --global @google/clasp
+
+      - name: Configure Google credentials
+        env:
+          CLASPRC_JSON: ${{ secrets.CLASPRC_JSON }}
+          APPS_SCRIPT_ID: ${{ secrets.APPS_SCRIPT_ID }}
+        run: |
+          test -n "$CLASPRC_JSON" || (echo 'Missing CLASPRC_JSON secret' && exit 1)
+          test -n "$APPS_SCRIPT_ID" || (echo 'Missing APPS_SCRIPT_ID secret' && exit 1)
+          printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
+          printf '{"scriptId":"%s","rootDir":"."}\\n' "$APPS_SCRIPT_ID" > apps-script/.clasp.json
+
+      - name: Push source to Apps Script
+        working-directory: apps-script
+        run: clasp push --force
