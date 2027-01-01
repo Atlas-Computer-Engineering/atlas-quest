@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee4ca">
+  <title>Atlas Quest | Computer Engineering Challenge</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="brand" href="./"><span class="brand-mark">AQ</span><span>ATLAS QUEST<small>COMPUTER ENGINEERING CHALLENGE</small></span></a>
+    </header>
+    <main>
+      <section id="home" class="panel hero">
+        <div class="eyebrow">LEVEL 01 · KNOWLEDGE QUEST</div>
+        <h1>چالش مهندسی کامپیوتر</h1>
+        <p class="lead">دانش خودت را محک بزن، امتیاز بگیر و در جدول رقابت قرار بگیر.</p>
+        <div class="stats">
+          <div><strong>۳۴</strong><span>سؤال</span></div>
+          <div><strong>۲۰</strong><span>دقیقه</span></div>
+          <div><strong>∞</strong><span>تعداد تلاش</span></div>
+        </div>
+        <ul class="rules">
+          <li>ورود با حساب GitHub انجام می‌شود.</li>
+          <li>در هر تلاش، ترتیب سؤال‌ها و گزینه‌ها تغییر می‌کند.</li>
+          <li>هر تلاش جداگانه ثبت می‌شود؛ بهترین امتیاز در رتبه‌بندی لحاظ می‌شود.</li>
+          <li>پاسخ‌ها پس از پایان آزمون تصحیح می‌شوند و پاسخ صحیح افشا نمی‌شود.</li>
+        </ul>
+        <div class="actions">
+          <button id="loginBtn" class="primary" type="button">ورود با GitHub و شروع</button>
+          <button id="logoutBtn" class="secondary hidden" type="button">خروج</button>
+        </div>
+        <p id="identity" class="muted"></p>
+        <p id="status" role="status" class="status"></p>
+      </section>
+
+      <section id="quiz" class="panel hidden">
+        <div class="quiz-head"><span id="progress">سؤال ۱ از ۳۴</span><span class="timer" id="timer">20:00</span></div>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="eyebrow" id="category"></div>
+        <h2 id="questionText"></h2>
+        <div id="options" class="options"></div>
+        <div class="quiz-foot"><button id="nextBtn" class="primary" type="button" disabled>سؤال بعدی</button><span class="muted">پاسخ‌ها تا پایان آزمون قابل تغییرند.</span></div>
+      </section>
+
+      <section id="result" class="panel hidden">
+        <div class="eyebrow">QUEST COMPLETE</div>
+        <h2>نتیجه تلاش شما</h2>
+        <div class="score" id="score"></div>
+        <p id="resultText"></p>
+        <button id="againBtn" class="primary" type="button">تلاش دوباره</button>
+        <div id="feedback" class="feedback"></div>
+      </section>
+
+      <section class="panel leaderboard">
+        <div class="section-head"><div><div class="eyebrow">GLOBAL RANKING</div><h2>جدول امتیازات</h2></div><button id="refreshBtn" class="small-btn" type="button">به‌روزرسانی</button></div>
+        <div class="table-wrap"><table><thead><tr><th>رتبه</th><th>دانشجو</th><th>GitHub</th><th>بهترین نمره</th><th>تلاش‌ها</th><th>آخرین شروع</th></tr></thead><tbody id="leaderboard"><tr><td colspan="6">در حال دریافت اطلاعات...</td></tr></tbody></table></div>
+      </section>
+    </main>
+    <footer>طراحی و توسعه مخصوص دانشجویان مهندسی کامپیوتر توسط استاد علی فرشباف خلیلی<br>اثری از شرکت و شتاب‌دهنده فرا بُعد گستران اطلس</footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
