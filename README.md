@@ -157,3 +157,8 @@ For the active deployment and operational instructions, consult the project main
   <strong>Atlas Quest — Learn · Play · Compete</strong><br/>
   Initiated by Atlas FBG · Led by Ali Farshbaf Khalili
 </p>
+
+
+## Join the project
+
+Interested in contributing? Read the [Contribution Guide](CONTRIBUTING.md) and submit a [Collaboration Request](.github/ISSUE_TEMPLATE/collaboration-request.yml). Code and documentation changes should be submitted through pull requests using the repository's review template.
