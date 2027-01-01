@@ -1,6 +1,10 @@
 # Atlas Quest
 
 <p align="center">
+  <img src="assets/atlas-quest-identity.svg" alt="Atlas Quest project identity — Founder, Atlas FBG and collaboration" width="100%" />
+</p>
+
+<p align="center">
   <strong>LEARN · PLAY · COMPETE</strong><br/>
   <em>An initiative by Farabod Gostaran Atlas (Atlas FBG)</em>
 </p>
