@@ -30,7 +30,7 @@ jobs:
           test -n "$APPS_SCRIPT_ID" || (echo 'Missing APPS_SCRIPT_ID secret' && exit 1)
           printf '%s' "$CLASPRC_JSON" > "$HOME/.clasprc.json"
           mkdir -p "$RUNNER_TEMP/atlas-quest-live"
-          printf '{"scriptId":"%s","rootDir":"."}\\n' "$APPS_SCRIPT_ID" > "$RUNNER_TEMP/atlas-quest-live/.clasp.json"
+          printf '{"scriptId":"%s","rootDir":"."}\n' "$APPS_SCRIPT_ID" > "$RUNNER_TEMP/atlas-quest-live/.clasp.json"
 
       - name: Pull live project into temporary folder (read-only)
         working-directory: ${{ runner.temp }}/atlas-quest-live
