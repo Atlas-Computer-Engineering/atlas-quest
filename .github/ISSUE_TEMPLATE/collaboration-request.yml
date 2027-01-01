@@ -1,0 +1,86 @@
+name: Collaboration Request
+description: Request to contribute to Atlas Quest.
+title: "[Collaboration] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your interest in Atlas Quest. This request is submitted as a GitHub issue and may be publicly visible. Do not include private contact details or sensitive personal information.
+  - type: input
+    id: github_username
+    attributes:
+      label: GitHub username
+      description: Your public GitHub login (for example, @octocat).
+      placeholder: "@your-username"
+    validations:
+      required: true
+  - type: input
+    id: display_name
+    attributes:
+      label: Display name (optional)
+      description: The name you want publicly associated with your contribution. Do not enter legal or identity-document details.
+      placeholder: "Your preferred display name"
+    validations:
+      required: false
+  - type: dropdown
+    id: role
+    attributes:
+      label: Preferred contribution role
+      options:
+        - Student Contributor
+        - Developer
+        - Research Contributor
+        - QA / Tester
+        - Documentation Contributor
+        - Reviewer
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Preferred contribution area
+      options:
+        - Frontend / UI
+        - Backend / APIs
+        - Testing / Quality Assurance
+        - Research / Evaluation
+        - Documentation / Translation
+        - Learning content / Questions
+        - Accessibility / Usability
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: skills
+    attributes:
+      label: Relevant skills or experience
+      description: Briefly describe relevant skills. Do not include private information.
+      placeholder: "Languages, tools, topics, or previous public projects..."
+    validations:
+      required: false
+  - type: input
+    id: portfolio
+    attributes:
+      label: Public portfolio or GitHub project (optional)
+      description: Link only to a public page or repository.
+      placeholder: "https://github.com/your-username/project"
+    validations:
+      required: false
+  - type: textarea
+    id: contribution
+    attributes:
+      label: What would you like to contribute?
+      description: Describe a concrete idea, task, or problem you would like to work on.
+      placeholder: "I would like to..."
+    validations:
+      required: true
+  - type: checkboxes
+    id: acknowledgement
+    attributes:
+      label: Participation notice
+      options:
+        - label: I understand that GitHub participation does not automatically mean employment, contractual engagement, or formal legal membership in Atlas FBG or another organization.
+          required: true
+        - label: I understand that this issue may be publicly visible and I will not post private or sensitive personal information.
+          required: true
